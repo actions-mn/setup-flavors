@@ -20,6 +20,18 @@ jobs:
         sudo apt-get install yamllint
         yamllint action.yml
 
+  test-script:
+    name: Test setup-flavors script (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+    - uses: actions/checkout@v4
+
+    - run: bash tests/setup-flavors.test.sh
+
   test-setup-flavors-docker:
     name: Test ${{ matrix.flavors }} on docker
     runs-on: ubuntu-latest

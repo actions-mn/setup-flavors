@@ -1,5 +1,6 @@
 name: 'metanorma-setup-flavors'
 description: 'Composite action which help to install custom/private flavors'
+
 inputs:
   extra-flavors:
     description: 'Space separated list of extra flavor extensions'
@@ -15,35 +16,8 @@ runs:
   using: "composite"
   steps:
     - shell: bash
-      run: |
-        apt-get update -y && apt-get install -y gcc g++ ruby-dev
-
-        if [ "${{ inputs.github-packages-token }}" != "" ]; then
-          curl -L --retry 3 https://raw.githubusercontent.com/metanorma/ci/main/gh-rubygems-setup-action/gen-gemrc-for-gh-packages.sh > gen-gemrc-for-gh-packages.sh
-          chmod +x gen-gemrc-for-gh-packages.sh
-          source gen-gemrc-for-gh-packages.sh "${{ inputs.github-packages-token }}"
-          curl -L --retry 3 https://raw.githubusercontent.com/metanorma/ci/main/gh-rubygems-setup-action/gen-bundle-config-for-gh-packages.sh > gen-bundle-config-for-gh-packages.sh
-          chmod +x gen-bundle-config-for-gh-packages.sh
-          source gen-bundle-config-for-gh-packages.sh "${{ inputs.github-packages-token }}" metanorma
-        fi
-
-        for flavor in ${{ inputs.extra-flavors }}; do
-          if [ "${{ inputs.use-bundler }}" = "true" ]; then
-            if [ "${flavor}" = "bsi" -o "${flavor}" = "nist" -o "${flavor}" = "plateau" ]; then
-              bundle add metanorma-${flavor} --source https://rubygems.pkg.github.com/metanorma
-            else
-              bundle add metanorma-${flavor}
-            fi
-          else
-            gem install metanorma-${flavor}
-          fi
-
-          if [ "${flavor}" = "bsi" ]; then
-            if ! command -v fontist &> /dev/null; then
-              gem install fontist
-            fi
-            fontist update
-            fontist repo setup metanorma https://metanorma-ci:${{ inputs.github-packages-token }}@github.com/metanorma/fontist-formulas-private
-            fontist repo update metanorma
-          fi
-        done
+      env:
+        EXTRA_FLAVORS: ${{ inputs.extra-flavors }}
+        GITHUB_PACKAGES_TOKEN: ${{ inputs.github-packages-token }}
+        USE_BUNDLER: ${{ inputs.use-bundler }}
+      run: bash "${{ github.action_path }}/scripts/setup-flavors.sh"
