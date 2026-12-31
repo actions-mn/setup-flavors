@@ -17,7 +17,13 @@ runs:
   steps:
     - shell: bash
       env:
+        ACTION_PATH: ${{ github.action_path }}
         EXTRA_FLAVORS: ${{ inputs.extra-flavors }}
         GITHUB_PACKAGES_TOKEN: ${{ inputs.github-packages-token }}
         USE_BUNDLER: ${{ inputs.use-bundler }}
-      run: bash "${{ github.action_path }}/scripts/setup-flavors.sh"
+      run: |
+        script="${ACTION_PATH}/scripts/setup-flavors.sh"
+        if [ ! -f "${script}" ] && [ -f "${GITHUB_WORKSPACE}/scripts/setup-flavors.sh" ]; then
+          script="${GITHUB_WORKSPACE}/scripts/setup-flavors.sh"
+        fi
+        bash "${script}"
