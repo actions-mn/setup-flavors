@@ -67,7 +67,7 @@ jobs:
         github-packages-token: ${{ secrets.METANORMA_CI_PAT_TOKEN }}
 
     - if: contains(matrix.flavors, 'ribose')
-      uses: actions-mn/site-gen@v1
+      uses: actions-mn/site-gen@v2
       with:
         source-path: ribose
         config-file: metanorma.yml
@@ -75,7 +75,7 @@ jobs:
         use-bundler: true
 
     - if: contains(matrix.flavors, 'bsi')
-      uses: actions-mn/site-gen@v1
+      uses: actions-mn/site-gen@v2
       with:
         source-path: bsi
         config-file: metanorma.yml
@@ -122,7 +122,7 @@ jobs:
         use-bundler: false
 
     - if: contains(matrix.flavors, 'ribose')
-      uses: actions-mn/site-gen@v1
+      uses: actions-mn/site-gen@v2
       with:
         source-path: ribose
         config-file: metanorma.yml
@@ -130,7 +130,7 @@ jobs:
         use-bundler: false
 
     - if: contains(matrix.flavors, 'bsi')
-      uses: actions-mn/site-gen@v1
+      uses: actions-mn/site-gen@v2
       with:
         source-path: bsi
         config-file: metanorma.yml
