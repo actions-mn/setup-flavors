@@ -120,6 +120,13 @@ expect_failure() {
   printf '%s\n' "${output}" > "${case_dir}/output"
 }
 
+file_permissions() {
+  case "$(uname -s)" in
+    Darwin) stat -f '%Lp' "$1" ;;
+    *) stat -c '%a' "$1" ;;
+  esac
+}
+
 # 1. Public flavors with bundler on Linux: apt-get used, bundle add called.
 C="$(setup_env public-bundler)"
 RUNNER_OS=Linux STUB_UNAME=Linux EXTRA_FLAVORS="iso ribose" USE_BUNDLER=true run_script "${C}"
@@ -167,7 +174,7 @@ NETRC="${C}/home/.netrc"
 assert_eq "$([ -f "${NETRC}" ] && echo yes || echo no)" "yes" "netrc created"
 assert_contains "${NETRC}" "machine github.com" "netrc has github.com machine"
 assert_contains "${NETRC}" "password ${TOKEN}" "netrc has token password"
-if PERMS="$(stat -f '%Lp' "${NETRC}" 2>/dev/null || stat -c '%a' "${NETRC}")"; then
+if PERMS="$(file_permissions "${NETRC}")"; then
   assert_eq "${PERMS}" "600" "netrc permissions are 600"
 else
   echo "FAIL: could not stat netrc" >&2
@@ -181,7 +188,7 @@ assert_not_contains "${GEMRC}" "pkg.github.com" "gemrc does not add GitHub Packa
 
 BUNDLE_CFG="${C}/home/.bundle/config"
 assert_eq "$([ -f "${BUNDLE_CFG}" ] && echo yes || echo no)" "yes" "bundle config created"
-if BPERMS="$(stat -f '%Lp' "${BUNDLE_CFG}" 2>/dev/null || stat -c '%a' "${BUNDLE_CFG}")"; then
+if BPERMS="$(file_permissions "${BUNDLE_CFG}")"; then
   assert_eq "${BPERMS}" "600" "bundle config permissions are 600"
 fi
 
