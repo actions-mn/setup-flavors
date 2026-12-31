@@ -14,7 +14,7 @@ jobs:
     name: Lint
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - run: |
         sudo apt-get install yamllint
@@ -34,16 +34,16 @@ jobs:
         - ribose bsi
         - ribose bsi nist
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - if: contains(matrix.flavors, 'ribose')
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         repository: metanorma/mn-samples-ribose
         path: ribose
 
     - if: contains(matrix.flavors, 'bsi')
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         repository: metanorma/mn-samples-bsi
         path: bsi
@@ -55,7 +55,7 @@ jobs:
         github-packages-token: ${{ secrets.METANORMA_CI_PAT_TOKEN }}
 
     - if: contains(matrix.flavors, 'ribose')
-      uses: actions-mn/site-gen@main
+      uses: actions-mn/site-gen@v1
       with:
         source-path: ribose
         config-file: metanorma.yml
@@ -63,7 +63,7 @@ jobs:
         use-bundler: true
 
     - if: contains(matrix.flavors, 'bsi')
-      uses: actions-mn/site-gen@main
+      uses: actions-mn/site-gen@v1
       with:
         source-path: bsi
         config-file: metanorma.yml
@@ -82,7 +82,7 @@ jobs:
         - ribose bsi
         - ribose bsi nist
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - uses: ruby/setup-ruby@v1
       with:
@@ -91,13 +91,13 @@ jobs:
     - run: gem install metanorma-cli
 
     - if: contains(matrix.flavors, 'ribose')
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         repository: metanorma/mn-samples-ribose
         path: ribose
 
     - if: contains(matrix.flavors, 'bsi')
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         repository: metanorma/mn-samples-bsi
         path: bsi
@@ -110,7 +110,7 @@ jobs:
         use-bundler: false
 
     - if: contains(matrix.flavors, 'ribose')
-      uses: actions-mn/site-gen@main
+      uses: actions-mn/site-gen@v1
       with:
         source-path: ribose
         config-file: metanorma.yml
@@ -118,7 +118,7 @@ jobs:
         use-bundler: false
 
     - if: contains(matrix.flavors, 'bsi')
-      uses: actions-mn/site-gen@main
+      uses: actions-mn/site-gen@v1
       with:
         source-path: bsi
         config-file: metanorma.yml
