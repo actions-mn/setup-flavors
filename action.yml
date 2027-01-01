@@ -1,5 +1,9 @@
 name: 'metanorma-setup-flavors'
 description: 'Composite action which help to install custom/private flavors'
+author: 'actions-mn'
+branding:
+  icon: 'layers'
+  color: 'blue'
 
 inputs:
   extra-flavors:
